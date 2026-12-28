@@ -30,6 +30,7 @@ dialog::backdrop{background:#0009}
 .pick span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--soft);border:1px solid var(--line);border-radius:14px;min-height:52px;padding:6px 2px}
 .pick small{font-size:12px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pick input:checked+span{background:var(--fg);color:var(--bg)}.pick input:focus-visible+span{outline:2px solid var(--fg)}
+[hidden]{display:none!important}
 .bar button{border:0}.bar .grow{font-size:17px}
 .box{border:1px solid var(--fg);border-radius:24px;padding:20px;margin-top:8px}
 .box button[data-n]{border:0;min-height:40px}
@@ -49,6 +50,7 @@ dialog::backdrop{background:#0009}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center}
 .cal button{flex-direction:column;gap:0;padding:2px 0;min-height:56px;min-width:0;font-size:14px;border-radius:12px}.cal small{font-size:10px;overflow:hidden}
 .meter{height:6px;border-radius:3px;background:var(--soft);margin-bottom:8px}.meter i{display:block;height:100%;border-radius:3px;background:var(--fg)}
+.row.bar{border:2px solid var(--fg);border-radius:14px;padding:2px}.row.bar button{border:0;background:none}
 .gf{margin-top:8px}.gf button{flex:1;padding:8px 2px;min-width:0;font-size:14px}
 #gadd{min-height:60px;border-radius:18px}
 .goal .kbar{margin:8px 0}.goal .row{justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
@@ -119,7 +121,7 @@ ${ok('view')?`<div class="set"><span>${T('มุมมอง','View')}</span>${s
 ${ok('pct')?`<label class="item">${'<span class="grow">'+T('แสดงค่าใช้จ่ายตามสัดส่วน','Show proportions')+'</span>'}<input type="checkbox" id="pct"${S.pct?' checked':''}></label>`:''}
 ${ok('cats')?`<h2>${T('หมวดหมู่','Categories')}</h2><form id="nc"><label class="f">${T('ชื่อหมวดใหม่','Category name')}<input name="n" required maxlength="30"></label><p class="mut">${T('เลือกไอคอน','Pick icon')}</p><div class="pick six">${ICONS.map((i,n)=>`<label><input type="radio" name="i" value="${i}" aria-label="${i}"${n?'':' checked'}><span>${svg(i)}</span></label>`).join('')}</div><button class="full line">${svg('plus')} ${T('เพิ่มหมวด','Add category')}</button></form>
 ${S.cats.map(c=>`<div class="item"><span class="ic">${svg(c.icon)}</span><span class="grow">${esc(catName(c))}</span>${c.id=='other'?'':`<button data-del="${esc(c.id)}" aria-label="delete">${svg('trash')}</button>`}</div>`).join('')}`:''}
-<h2>${T('ข้อมูล','Data')}</h2><button class="full" id="csv">Export CSV (Excel)</button><button class="full" id="bak">${T('สำรองข้อมูล','Backup')} (JSON)</button><label class="f">${T('กู้คืนข้อมูล','Restore')}<input type="file" id="res" accept=".json,application/json"></label><p class="mut">${T('สำรองล่าสุด','Last backup')}: ${S.bak?new Date(S.bak).toLocaleDateString(loc()):'–'}</p><p class="mut">v5.2</p>`);
+<h2>${T('ข้อมูล','Data')}</h2><button class="full" id="csv">Export CSV (Excel)</button><button class="full" id="bak">${T('สำรองข้อมูล','Backup')} (JSON)</button><label class="f">${T('กู้คืนข้อมูล','Restore')}<input type="file" id="res" accept=".json,application/json"></label><p class="mut">${T('สำรองล่าสุด','Last backup')}: ${S.bak?new Date(S.bak).toLocaleDateString(loc()):'–'}</p><p class="mut">v5.3</p>`);
 const again=()=>{const y=d.scrollTop;render();settings();d.scrollTop=y};
 $$('[data-k]',d).forEach(b=>b.onclick=()=>{S[b.dataset.k]=b.dataset.v;again()});
 $('#cur',d).onchange=e=>{S.cur=e.target.value;again()};if(ok('pct'))$('#pct',d).onchange=e=>{S.pct=e.target.checked;again()};
