@@ -1,0 +1,419 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>Finance</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><style>:root{--bg:#fff;--fg:#0a0a0a;--mut:#6b6b6b;--line:#e5e5e5;--soft:#f5f5f5;color-scheme:light}
+:root.dark{--bg:#000;--fg:#fafafa;--mut:#a3a3a3;--line:#2a2a2a;--soft:#141414;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Roboto,"Noto Sans Thai Looped","Noto Sans Thai",system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(112px + env(safe-area-inset-bottom));max-width:560px;margin:auto;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 14px;min-height:48px}
+button{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.on,button.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;gap:12px;align-items:center;margin:0 -16px 16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;flex:1}header button{width:48px;padding:0}
+#logo,.tile{width:48px;height:48px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px}#logo{border:2px solid var(--fg)}
+h2{font-size:16px;margin:24px 0 12px}
+.row{display:flex;gap:12px;align-items:center}.grow{flex:1;min-width:0}
+.full{width:100%;margin-top:12px}.line{border:2px solid var(--fg)}.mut{color:var(--mut);font-size:14px;margin-top:8px}
+label.f{display:block;margin-top:12px;font-size:14px;color:var(--mut)}label.f input{display:block;width:100%;margin-top:4px;font-size:16px;color:var(--fg);background:var(--soft)}
+input[type=checkbox]{appearance:none;width:28px;height:28px;min-height:0;flex:none;padding:0;border:2px solid var(--fg);border-radius:8px;display:grid;place-content:center}
+input[type=checkbox]:checked{background:var(--fg)}input[type=checkbox]:checked::after{content:"";width:7px;height:13px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ic{display:grid;place-items:center;width:24px}
+.item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;padding:10px 16px;margin-top:12px;min-height:68px}
+.set{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:16px}.seg button{border:0;background:none;min-height:40px}.seg button.on{background:var(--fg)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:2}
+nav button{flex:1;flex-direction:column;gap:2px;border:0;border-radius:0;padding:0;font-size:12px;color:var(--mut)}
+nav i{display:grid;place-items:center;width:44px;height:36px;border-radius:18px}
+nav button.on{background:none;color:var(--fg)}nav .on i{background:var(--fg);color:var(--bg)}
+dialog{margin:auto auto 0;width:100%;max-width:560px;max-height:90vh;background:var(--bg);color:var(--fg);border:0;border-top:2px solid var(--fg);border-radius:28px 28px 0 0;padding:0 20px 24px}
+dialog::backdrop{background:#0009}
+.sh{position:sticky;top:0;z-index:1;background:var(--bg);margin:0 -20px;padding:16px 20px;border-bottom:1px solid var(--line);font-size:18px}.sh button{width:48px;padding:0}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.pick.six{grid-template-columns:repeat(6,1fr)}.pick label{position:relative}.pick input{position:absolute;opacity:0}
+.pick span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--soft);border:1px solid var(--line);border-radius:14px;min-height:52px;padding:6px 2px}
+.pick small{font-size:12px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pick input:checked+span{background:var(--fg);color:var(--bg)}.pick input:focus-visible+span{outline:2px solid var(--fg)}
+.bar button{border:0}.bar .grow{font-size:17px}
+.box{border:1px solid var(--fg);border-radius:24px;padding:20px;margin-top:8px}
+.box button[data-n]{border:0;min-height:40px}
+.net{font-size:36px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.kpi button{flex:1;flex-direction:column;align-items:flex-start;gap:0;padding:10px 14px;font-weight:400;font-size:14px}.kpi b{font-size:18px}
+.kpi button:last-child{align-items:flex-end}
+.kbar{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-top:12px}.kbar i{display:block;height:100%;background:var(--fg)}
+#add{margin-top:16px;min-height:60px;border-radius:18px}
+.swipe{position:relative;overflow:hidden;margin-top:12px;border:1px solid var(--line);border-radius:18px}
+.swipe .act{position:absolute;right:0;top:0;bottom:0;display:flex}.act button{width:56px;border-radius:0;padding:0}
+.card{position:relative;background:var(--bg);padding:12px 16px;min-height:74px;border-radius:17px;touch-action:pan-y;transition:transform .15s;user-select:none}
+.card .grow b,.card small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.card small{font-size:14px;color:var(--mut)}
+.swipe.open .card{transform:translateX(-112px)}
+.group{border:1px solid var(--line);border-radius:24px;padding:16px;margin-top:24px}.group h2{margin:0}.group>.row button{background:var(--soft)}
+#fwdrec{width:48px;padding:0;flex:none}#fwdrec:disabled{opacity:.35}
+.week{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;text-align:center}
+.cal button{flex-direction:column;gap:0;padding:2px 0;min-height:56px;min-width:0;font-size:14px;border-radius:12px}.cal small{font-size:10px;overflow:hidden}
+.meter{height:6px;border-radius:3px;background:var(--soft);margin-bottom:8px}.meter i{display:block;height:100%;border-radius:3px;background:var(--fg)}
+.gf{margin-top:8px}.gf button{flex:1;padding:8px 2px;min-width:0;font-size:14px}
+#gadd{min-height:60px;border-radius:18px}
+.goal .kbar{margin:8px 0}.goal .row{justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.goal small.end{white-space:normal}
+.goal .btns button{flex:1;margin-top:8px}
+.swipe.g3.open .card{transform:translateX(-168px)}
+.log{display:grid;grid-template-columns:1fr auto auto;gap:0 16px}
+.log>*{padding:10px 0;border-bottom:1px solid var(--line)}.log b{text-align:right}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.types button{padding:8px 4px}
+.total b{display:block;font-size:36px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+#badd{min-height:60px;border-radius:18px;margin-top:16px}
+.bank .row{justify-content:space-between;align-items:flex-start}.bank .grow b{font-size:20px}.bank .amt{font-size:18px;text-align:right;overflow-wrap:anywhere;max-width:55%}
+.bank .btns{margin-top:10px}.bank .btns button{flex:1}
+label.f select{display:block;width:100%;margin-top:4px;color:var(--fg);background:var(--soft)}
+.blog{display:grid;grid-template-columns:1fr auto auto;gap:0 12px}
+.blog>*{padding:10px 0;border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere}.blog small{display:block;color:var(--mut)}.blog b{text-align:right}
+.cc .nm{display:block;font-size:22px;overflow-wrap:anywhere}.cc small{display:block;white-space:normal}
+.cc .kbar{margin:8px 0}.cc .row{justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.cc .btns button{flex:1;margin-top:10px;padding:8px 6px}
+.swipe.near{border:3px solid var(--fg)}.swipe.late .card{filter:invert(1)}
+.tf{margin-top:8px}.tf button{flex:1;padding:8px 2px}
+#tadd{min-height:60px;border-radius:18px}
+.trip .nm{display:block;font-size:24px;line-height:1.35;overflow-wrap:anywhere}.trip small{white-space:normal}
+.sumr{justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+.tname{font-size:24px;overflow-wrap:anywhere;margin-bottom:0}
+.pick.two{grid-template-columns:1fr 1fr}
+.card small.wrap{white-space:normal}.bl{margin-top:8px;flex-wrap:wrap}
+.thb{margin-top:8px}.thb b{font-size:20px}
+</style></head>
+<body><header><span id="logo"></span><h1 id="title"></h1><button id="theme"></button><button id="cfg" aria-label="settings">⚙︎</button></header><button id="bk" class="full line" hidden></button><main id="main"></main><nav id="nav"></nav><dialog id="dlg"></dialog><script>const TABS=[],$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('Save failed')}};
+const ICONS=['🍜','☕','🛒','🚗','🏠','💡','📱','💊','👕','🎮','✈️','🎁','📚','🐶','💳','💰','💼','📈','📦'];
+const PATHS={x:'M18 6L6 18M6 6l12 12',plus:'M5 12h14M12 5v14',right:'M9 18l6-6-6-6',left:'M15 18l-6-6 6-6',wallet:'M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4',soon:'M10.5 3.1a9 9 0 0 1 3 0M18 5a9 9 0 0 1 2 2.500M21 10.500a9 9 0 0 1 0 3M20 16.500a9 9 0 0 1-2 2.500M13.500 20.900a9 9 0 0 1-3 0M6 19a9 9 0 0 1-2-2.500M3 13.500a9 9 0 0 1 0-3M4 7.500A9 9 0 0 1 6 5','🍜':'M3 2v7c0 1 1 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1 1 2 2 2zm0 0v7','☕':'M4 8h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 10h2a2.5 2.5 0 0 1 0 5h-2','🛒':'M2 4h3l3 11h10l3-8H6M9 20h.01M17 20h.01','🚗':'M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L16 10s-2-2.500-3-3.300A3 3 0 0 0 11 6H5c-.7 0-1.3.4-1.6 1L2 11v5c0 .6.4 1 1 1h2M5 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 17h6M15 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0','🏠':'M3 10l9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21v-8h6v8','💡':'M13 2L3 14h9l-1 8 10-12h-9z','📱':'M7 2h10v20H7zM11 18h2','💊':'M19 14c1.500-1.500 3-3.200 3-5.500A5.500 5.500 0 0 0 12 5.300 5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4 3 5.500l7 7z','👕':'M8 3L2 7l3 5 2-1v10h10V11l2 1 3-5-6-4a4 4 0 0 1-8 0z','🎮':'M7 7h10a5 5 0 0 1 4 10c-2 2-4-2-5-2H8c-1 0-3 4-5 2A5 5 0 0 1 7 7zM7 11h4M9 9v4M16 11h.01','✈️':'M22 2L2 10l8 4 4 8zM10 14L22 2','🎁':'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C6 8 6 2 12 8c6-6 6 0 0 0','📚':'M4 4h5v16H4zM9 4h5v16H9zM15 5l4-1 3 15-4 1z','🐶':'M5 9l1-6 4 3h4l4-3 1 6v5a7 6 0 0 1-14 0zM9 11h.01M15 11h.01M11 15h2','💳':'M2 5h20v14H2zM2 10h20','💰':'M9 3h6l-2 4h-2zM11 7C3 11 2 21 12 21s9-10 1-14z','💼':'M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16','📈':'M3 3v18h18M6 16l5-6 4 3 6-8','📦':'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',moon:'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',gear:'M12.200 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.700l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.700.7l-.2.4a2 2 0 0 0 .7 2.700l.2.1a2 2 0 0 1 1 1.700v.5a2 2 0 0 1-1 1.700l-.2.1a2 2 0 0 0-.7 2.700l.2.4a2 2 0 0 0 2.700.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.700v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.700l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.700-.7l.2-.4a2 2 0 0 0-.7-2.700l-.2-.1a2 2 0 0 1-1-1.700v-.5a2 2 0 0 1 1-1.700l.2-.1a2 2 0 0 0 .7-2.700l-.2-.4a2 2 0 0 0-2.700-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.700V4a2 2 0 0 0-2-2zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',edit:'M17 3a2.800 2.800 0 0 1 4 4L7.500 20.500 2 22l1.500-5.500z',trash:'M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6'};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[k]||PATHS['📦']}"/></svg>`;
+const S=Object.assign({lang:'th',cur:'THB',view:'list',pct:false,theme:'light',cats:[['food','อาหาร','Food','🍜'],['travel','เดินทาง','Transport','🚗'],['home','ที่อยู่อาศัย','Housing','🏠'],['bill','ค่าบิล','Bills','💡'],['shop','ช้อปปิ้ง','Shopping','🛒'],['health','สุขภาพ','Health','💊'],['salary','เงินเดือน','Salary','💰'],['other','อื่น ๆ','Other','📦']].map(([id,th,en,icon])=>({id,th,en,icon}))},load('fin.core',{}));
+const T=(th,en)=>S.lang=='th'?th:en;
+const loc=()=>S.lang=='th'?'th-TH':'en-GB';
+const money=n=>new Intl.NumberFormat(loc(),{style:'currency',currency:S.cur,currencyDisplay:'narrowSymbol'}).format(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const cat=id=>S.cats.find(c=>c.id==id)||S.cats.find(c=>c.id=='other');
+const catName=c=>T(c.th,c.en);
+const catPick=sel=>`<div class="pick">${S.cats.map(c=>`<label><input type="radio" name="c" value="${esc(c.id)}"${c.id==(sel?cat(sel).id:S.cats[0].id)?' checked':''}><span>${svg(c.icon)}<small>${esc(catName(c))}</small></span></label>`).join('')}</div>`;
+S.since??=Date.now();
+let tab=0;try{tab=+sessionStorage.getItem('fin.nav')||0}catch(e){}
+addEventListener('storage',e=>{if(!e.key||e.key.startsWith('fin.'))location.reload()});
+function notice(){let b=$('#bk');const has=Object.keys(localStorage).some(k=>k.startsWith('fin.tab')),ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
+const msg=has&&Date.now()-(S.bak||S.since)>30*864e5?T('ไม่ได้สำรองข้อมูลเกิน 30 วัน แตะเพื่อ Backup','No backup for over 30 days. Tap to back up'):!has&&ios?T('บน iPhone: กด Share แล้ว Add to Home Screen ก่อนเริ่มกรอกข้อมูล','On iPhone: tap Share, then Add to Home Screen before entering data'):'';
+b.hidden=!msg;b.textContent=msg;b.onclick=has?settings:null}
+const str=v=>typeof v=='string',num=Number.isFinite,obj=v=>!!v&&typeof v=='object'&&!Array.isArray(v),all=(a,f)=>Array.isArray(a)&&a.every(x=>obj(x)&&f(x)),day=v=>str(v)&&/^\d{4}-\d\d-\d\d/.test(v),code=v=>/^[A-Z]{3}$/.test(v);
+const named=x=>str(x.id)&&str(x.name),moves=a=>all(a,t=>day(t.at)&&num(t.amt)),isCat=c=>str(c.id)&&str(c.th)&&str(c.en)&&str(c.icon);
+const VALID={'fin.core':v=>all(v.cats,isCat)&&(v.cur===undefined||code(v.cur)),
+'fin.tab1':v=>all(v.tx,t=>named(t)&&num(t.amt)&&day(t.date))&&(v.rec===undefined||obj(v.rec)&&Object.values(v.rec).every(l=>all(l,r=>named(r)&&num(r.amt)))),
+'fin.tab2':v=>all(v.goals,g=>named(g)&&num(g.target)&&moves(g.tx)),
+'fin.tab3':v=>all(v.banks,b=>named(b)&&moves(b.tx)),
+'fin.tab4':v=>all(v.cards,k=>named(k)&&num(k.limit)&&num(k.cut)&&num(k.due)&&moves(k.tx)),
+'fin.tab5':v=>all(v.trips,t=>named(t)&&day(t.start)&&day(t.end)&&code(t.cur)&&obj(t.budget)&&Object.values(t.budget).every(num)&&moves(t.ex)&&all(t.tx,x=>named(x)&&num(x.amt)&&day(x.date))&&(t.rate===undefined||num(t.rate))&&(t.cardThb===undefined||num(t.cardThb)))&&(v.cats===undefined||all(v.cats,isCat))};
+function sheet(title,html){const d=$('#dlg');d.innerHTML=`<div class="row sh"><b class="grow">${title}</b><button id="x" aria-label="close">${svg('x')}</button></div>${html}`;$('#x',d).onclick=()=>d.close();if(!d.open)d.showModal();return d}
+function render(){store('fin.core',S);try{sessionStorage.setItem('fin.nav',tab)}catch(e){}notice();document.documentElement.lang=S.lang;document.documentElement.classList.toggle('dark',S.theme=='dark');$('meta[name=theme-color]').content=S.theme=='dark'?'#000000':'#ffffff';
+$('#logo').innerHTML=svg(TABS[tab].icon);$('#theme').innerHTML=svg(S.theme=='dark'?'sun':'moon');$('#cfg').innerHTML=svg('gear');$('#title').textContent=TABS[tab].name();
+$('#nav').innerHTML=TABS.map((t,i)=>`<button class="${i==tab?'on':''}"><i>${svg(t.icon)}</i><span>${t.name()}</span></button>`).join('');$$('#nav button').forEach((b,i)=>b.onclick=()=>{tab=i;render()});TABS[tab].render($('#main'))}
+function settings(){const seg=(k,o)=>`<div class="seg">${o.map(([v,l])=>`<button class="${S[k]==v?'on':''}" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+const t=TABS[tab],ok=k=>!(t.hide||[]).includes(k);
+const d=sheet(T('ตั้งค่า','Settings'),`<div class="set"><span>${T('ภาษา','Language')}</span>${seg('lang',[['th','TH'],['en','EN']])}</div>
+<div class="set"><span>${T('สกุลเงิน','Currency')}</span><select id="cur">${['THB','USD','EUR','JPY','GBP'].map(c=>`<option${c==S.cur?' selected':''}>${c}</option>`).join('')}</select></div>
+${ok('view')?`<div class="set"><span>${T('มุมมอง','View')}</span>${seg('view',[['list',T('รายการ','List')],['week',T('สัปดาห์','Week')],['month',T('เดือน','Month')]])}</div>`:''}
+${ok('pct')?`<label class="item">${'<span class="grow">'+T('แสดงค่าใช้จ่ายตามสัดส่วน','Show proportions')+'</span>'}<input type="checkbox" id="pct"${S.pct?' checked':''}></label>`:''}
+${ok('cats')?`<h2>${T('หมวดหมู่','Categories')}</h2><form id="nc"><label class="f">${T('ชื่อหมวดใหม่','Category name')}<input name="n" required maxlength="30"></label><p class="mut">${T('เลือกไอคอน','Pick icon')}</p><div class="pick six">${ICONS.map((i,n)=>`<label><input type="radio" name="i" value="${i}" aria-label="${i}"${n?'':' checked'}><span>${svg(i)}</span></label>`).join('')}</div><button class="full line">${svg('plus')} ${T('เพิ่มหมวด','Add category')}</button></form>
+${S.cats.map(c=>`<div class="item"><span class="ic">${svg(c.icon)}</span><span class="grow">${esc(catName(c))}</span>${c.id=='other'?'':`<button data-del="${esc(c.id)}" aria-label="delete">${svg('trash')}</button>`}</div>`).join('')}`:''}
+<h2>${T('ข้อมูล','Data')}</h2><button class="full" id="csv">Export CSV (Excel)</button><button class="full" id="bak">${T('สำรองข้อมูล','Backup')} (JSON)</button><label class="f">${T('กู้คืนข้อมูล','Restore')}<input type="file" id="res" accept=".json,application/json"></label><p class="mut">${T('สำรองล่าสุด','Last backup')}: ${S.bak?new Date(S.bak).toLocaleDateString(loc()):'–'}</p><p class="mut">v5.2</p>`);
+const again=()=>{const y=d.scrollTop;render();settings();d.scrollTop=y};
+$$('[data-k]',d).forEach(b=>b.onclick=()=>{S[b.dataset.k]=b.dataset.v;again()});
+$('#cur',d).onchange=e=>{S.cur=e.target.value;again()};if(ok('pct'))$('#pct',d).onchange=e=>{S.pct=e.target.checked;again()};
+$$('[data-del]',d).forEach(b=>b.onclick=()=>{if(confirm(T('ลบหมวดนี้? รายการจะย้ายไป "อื่น ๆ"','Delete? Items move to "Other"'))){S.cats=S.cats.filter(c=>c.id!=b.dataset.del);TABS.forEach(t=>t.dropCat&&t.dropCat(b.dataset.del));again()}});
+if(ok('cats'))$('#nc',d).onsubmit=e=>{e.preventDefault();const f=e.target,n=f.n.value.trim();if(n){S.cats.push({id:uid(),th:n,en:n,icon:f.i.value});again()}};
+$('#csv',d).onclick=()=>download(t.csv&&t.file||'finance.csv','\ufeff'+(t.csv?t:TABS[0]).csv(),'text/csv');
+$('#bak',d).onclick=()=>{S.bak=Date.now();store('fin.core',S);notice();const o={};Object.keys(localStorage).filter(k=>k.startsWith('fin.')).forEach(k=>o[k]=load(k,null));download('finance-backup.json',JSON.stringify(o),'application/json')};
+$('#res',d).onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());const tabs=[['fin.tab1','tx','Cashflow'],['fin.tab2','goals','Goals'],['fin.tab3','banks','Banks'],['fin.tab4','cards','Credit Card'],['fin.tab5','trips','Trips']];if(!Array.isArray(o['fin.core']?.cats)||Object.entries(VALID).some(([k,ok])=>k in o&&!(obj(o[k])&&ok(o[k]))))throw 0;if(o['fin.tab1'])o['fin.tab1'].rec??={};const miss=tabs.filter(([k])=>!(k in o)).map(x=>x[2]).join(', ');if(confirm(miss?T(`ไฟล์นี้ไม่มีข้อมูล ${miss} จะแทนที่ข้อมูลอื่น และคงข้อมูล ${miss} เดิมไว้ ต้องการกู้คืนหรือไม่?`,`This file has no ${miss} data. Other data will be replaced and current ${miss} data kept. Restore?`):T('แทนที่ข้อมูลปัจจุบันทั้งหมด?','Replace all current data?'))){Object.entries(o).filter(([k])=>k.startsWith('fin.')).forEach(([k,v])=>store(k,v));location.reload()}}catch(x){alert(T('ไฟล์ไม่ถูกต้อง','Invalid file'))}}}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+(()=>{
+const D=load('fin.tab1',{tx:[],rec:{}}),P=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${P(d.getMonth()+1)}-${P(d.getDate())}`,now=()=>ymd(new Date())+'T'+P(new Date().getHours())+':'+P(new Date().getMinutes());
+let day=ymd(new Date()),filter='';
+const save=()=>{store('fin.tab1',D);render()};
+const date=s=>new Date(s+'T12:00');
+const sum=l=>l.reduce((a,t)=>a+(filter&&t.type!=filter?0:!filter&&t.type=='out'?-t.amt:t.amt),0);
+const show=n=>(!filter&&n>0?'+':'')+money(n);
+const inDay=p=>D.tx.filter(t=>t.date.startsWith(p));
+const goMonth=(y,m)=>{const d=ymd(new Date(y,m,1)),t=ymd(new Date());day=t.slice(0,7)==d.slice(0,7)?t:d};
+function form(t){let type=t?.type||'out';const d=sheet(t?T('แก้ไขรายการ','Edit'):T('เพิ่มรายการ','Add Transaction'),`<form><div class="row full"><button type="button" class="grow" data-t="out">${T('รายจ่าย','Expense')}</button><button type="button" class="grow" data-t="in">${T('รายรับ','Income')}</button></div>
+<label class="f">${T('ชื่อรายการ','Name')} *<input name="nm" required pattern=".*\\S.*" maxlength="60" value="${esc(t?.name)}"></label>
+<p class="mut">${T('หมวดหมู่','Category')}</p>${catPick(t?.cat)}
+<label class="f">${T('จำนวนเงิน','Amount')} *<input name="a" type="number" inputmode="decimal" step="0.01" min="0.01" required value="${t?.amt??''}"></label>
+<label class="f">${T('วันที่และเวลา','Date & time')}<input name="d" type="datetime-local" required value="${t?.date||now()}"></label>
+<label class="f">${T('บันทึกช่วยจำ','Note')}<input name="no" value="${esc(t?.note)}"></label><button class="main full">${T('บันทึก','Save')}</button></form>`);
+const paint=()=>$$('[data-t]',d).forEach(b=>b.classList.toggle('on',b.dataset.t==type));paint();
+$$('[data-t]',d).forEach(b=>{b.onclick=()=>{type=b.dataset.t;paint()};b.hidden=!!t?.rid});
+$('form',d).onsubmit=e=>{e.preventDefault();const f=e.target.elements,o={id:t?.id||uid(),rid:t?.rid,type,name:f.nm.value.trim(),cat:f.c.value,amt:Math.round(f.a.value*100)/100,date:f.d.value,note:f.no.value};
+if(t)Object.assign(t,o);else D.tx.push(o);
+Object.values(D.rec).flat().filter(r=>r.id==o.rid).forEach(r=>Object.assign(r,{name:o.name,cat:o.cat,amt:o.amt}));
+day=o.date.slice(0,10);d.close();save()}}
+function recForm(r){const m=day.slice(0,7),d=sheet(T('รายจ่ายประจำ','Recurring expense'),`<form><label class="f">${T('ชื่อรายการ','Name')} *<input name="nm" required pattern=".*\\S.*" value="${esc(r?.name)}"></label><p class="mut">${T('หมวดหมู่','Category')}</p>${catPick(r?.cat)}<label class="f">${T('จำนวนเงิน','Amount')} *<input name="a" type="number" inputmode="decimal" step="0.01" min="0.01" required value="${r?.amt??''}"></label><button class="main full">${T('บันทึก','Save')}</button>${r?`<button type="button" class="full" id="rm">${T('ลบออกจากรายการประจำ','Remove')}</button>`:''}</form>`);
+$('form',d).onsubmit=e=>{e.preventDefault();const f=e.target.elements,o={id:r?.id||uid(),name:f.nm.value.trim(),cat:f.c.value,amt:Math.round(f.a.value*100)/100};if(r){Object.assign(r,o);D.tx.filter(t=>t.rid==o.id).forEach(t=>Object.assign(t,{name:o.name,cat:o.cat,amt:o.amt}))}else(D.rec[m]??=[]).push(o);d.close();save()};
+if(r)$('#rm',d).onclick=()=>{if(delRec(r))d.close()}}
+function delRec(r){const paid=D.tx.some(t=>t.rid==r.id);if(!confirm(paid?T('ลบรายการนี้ และรายจ่ายที่ลิงก์ไว้?','Delete this item and its linked expense?'):T('ลบรายการนี้?','Delete this item?')))return false;const m=day.slice(0,7);D.rec[m]=D.rec[m].filter(x=>x!=r);D.tx=D.tx.filter(t=>t.rid!=r.id);save();return true}
+PATHS.fwd='M15 17l5-5-5-5M4 18v-2a4 4 0 0 1 4-4h12';
+function forward(){const m=day.slice(0,7),next=ymd(new Date(+m.slice(0,4),+m.slice(5,7),1)).slice(0,7),key=r=>r.name.trim().toLowerCase();
+const have=new Set((D.rec[next]||[]).map(key)),src=D.rec[m]||[],add=src.filter(r=>!have.has(key(r))),skip=src.filter(r=>have.has(key(r)));
+if(add.length){(D.rec[next]??=[]).push(...add.map(r=>({...r,id:uid()})));save()}
+const label=date(next+'-01').toLocaleDateString(loc(),{month:'long',year:'numeric'});
+sheet(T('ส่งต่อรายจ่ายประจำ','Forward recurring expenses'),`<p>${T(`คัดลอกไป ${label} แล้ว ${add.length} รายการ`,`Copied to ${label}: ${add.length}`)}</p>${skip.length?`<p class="mut">${T(`ข้าม ${skip.length} รายการที่มีอยู่แล้ว`,`Skipped, already there: ${skip.length}`)}</p>${skip.map(r=>`<div class="item"><span class="grow">${esc(r.name)}</span></div>`).join('')}`:''}`)}
+const acts=()=>`<div class="act"><button data-e aria-label="edit">${svg('edit')}</button><button data-r aria-label="delete">${svg('trash')}</button></div>`
+function tick(r,on){if(!on){D.tx=D.tx.filter(t=>t.rid!=r.id);return save()}
+const add=dt=>{D.tx.push({id:uid(),rid:r.id,type:'out',name:r.name,cat:r.cat,amt:r.amt,date:dt,note:''});save()};
+if(day.slice(0,7)==ymd(new Date()).slice(0,7))return add(now());
+const d=sheet(T('วันที่จ่าย','Paid on'),`<form><label class="f">${T('เลือกวันที่','Date')}<input type="datetime-local" required value="${day}T12:00"></label><button class="main full">${T('บันทึก','Save')}</button></form>`);d.onclose=()=>{d.onclose=null;render()};$('form',d).onsubmit=e=>{e.preventDefault();d.onclose=null;d.close();add($('input',e.target).value)}}
+const row=t=>`<div class="swipe" data-id="${t.id}">${acts()}<div class="card row"><span class="tile">${svg(cat(t.cat).icon)}</span><span class="grow"><b>${esc(t.name)}</b><small>${esc(catName(cat(t.cat)))}</small></span><b>${t.type=='in'?'+':'-'}${money(t.amt)}</b></div></div>`;
+function view(){const y=+day.slice(0,4),m=+day.slice(5,7)-1,mk=day.slice(0,7),days=new Date(y,m+1,0).getDate();
+if(S.view=='list'){const l=inDay(day).filter(t=>!filter||t.type==filter).sort((a,b)=>b.date.localeCompare(a.date));return l.map(row).join('')||`<p class="mut">${T('ยังไม่มีรายการในวันนี้','No items for this day')}</p>`}
+if(S.view=='week')return[1,8,15,22,29].filter(a=>a<=days).map(a=>{const b=Math.min(a+6,days),l=inDay(mk).filter(t=>{const n=+t.date.slice(8,10);return n>=a&&n<=b});return`<div class="week row"><span class="grow">${T('วันที่','Days')} ${a}-${b}</span><b>${show(sum(l))}</b></div>`}).join('');
+const fmt=new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1});
+return`<div class="cal">${[0,1,2,3,4,5,6].map(i=>`<span class="mut">${new Date(2023,0,1+i).toLocaleDateString(loc(),{weekday:'narrow'})}</span>`).join('')}${'<span></span>'.repeat(new Date(y,m,1).getDay())}${Array.from({length:days},(_,i)=>{const k=mk+'-'+P(i+1),l=inDay(k),n=sum(l);return`<button data-day="${k}" class="${k==day?'on':''}">${i+1}<small>${l.length&&n?(!filter&&n>0?'+':'')+fmt.format(n):'&nbsp;'}</small></button>`}).join('')}</div>`}
+function render(){const el=$('#main'),m=day.slice(0,7),all=inDay(day),tot=k=>all.filter(t=>t.type==k).reduce((a,t)=>a+t.amt,0);
+const pct=all.filter(t=>!filter||t.type==filter).map(t=>{const p=t.amt/tot(t.type)*100;return`<div class="row"><span class="grow">${esc(t.name)}</span><span>${p.toFixed(1)}% · ${money(t.amt)}</span></div><div class="meter"><i style="width:${p}%"></i></div>`}).join('');
+el.innerHTML=`<div class="row bar"><button data-m="-1" aria-label="previous month">${svg('left')}</button><button class="grow" id="pick">${date(day).toLocaleDateString(loc(),{month:'long',year:'numeric'})}</button><button data-m="1" aria-label="next month">${svg('right')}</button></div>
+<div class="box"><div class="row"><div class="grow net">${(()=>{const n=tot('in')-tot('out');return(n>0?'+':'')+money(n)})()}</div><span class="mut">${{list:T('รายการ','List'),week:T('สัปดาห์','Week'),month:T('เดือน','Month')}[S.view]}</span></div>
+<div class="row mut" style="margin-bottom:8px"><button data-n="-1" aria-label="previous day">${svg('left')}</button><span class="grow" style="text-align:center">${date(day).toLocaleDateString(loc(),{dateStyle:'medium'})}</span><button data-n="1" aria-label="next day">${svg('right')}</button></div>
+${(()=>{const mt=k=>inDay(m).filter(t=>t.type==k).reduce((a,t)=>a+t.amt,0),o=mt('out'),n=mt('in'),w=n?Math.min(o/n*100,100):o?100:0;return`<div class="row kpi">${[['out',T('รายจ่าย','Expense'),o],['in',T('รายรับ','Income'),n]].map(([k,l,v])=>`<button data-f="${k}" class="${filter==k?'on':''}">${l}<br><b>${money(v)}</b></button>`).join('')}</div><div class="kbar" role="img" aria-label="${money(o)} / ${money(n)}"><i style="width:${w}%"></i></div><p class="mut">${T('ยอดรวมทั้งเดือน','Month total')}</p>`})()}</div>
+<button class="main full" id="add">${svg('plus')} ${T('เพิ่มรายการ','Add Transaction')}</button>
+${S.pct?`<h2>${T('สัดส่วน','Proportions')}</h2>${pct||'<p class="mut">–</p>'}`:''}${view()}
+<section class="group"><div class="row"><h2 class="grow">${T('รายจ่ายประจำ','Recurring expenses')}</h2><button id="fwdrec" aria-label="${T('ส่งต่อไปเดือนถัดไป','Forward to next month')}" title="${T('ส่งต่อไปเดือนถัดไป','Forward to next month')}"${(D.rec[m]||[]).length?'':' disabled'}>${svg('fwd')}</button><button id="addrec">${svg('plus')} ${T('เพิ่ม','Add')}</button></div>${(D.rec[m]||[]).map(r=>`<div class="swipe" data-rid="${r.id}">${acts()}<div class="card row"><input type="checkbox" data-c="${r.id}" aria-label="${esc(r.name)}"${D.tx.some(t=>t.rid==r.id)?' checked':''}><span class="tile">${svg(cat(r.cat).icon)}</span><span class="grow"><b>${esc(r.name)}</b><small>${esc(catName(cat(r.cat)))}</small></span><b>${money(r.amt)}</b></div></div>`).join('')}</section>`;
+const on=(s,f)=>$$(s,el).forEach(b=>b.onclick=()=>f(b.dataset,b));
+on('[data-m]',x=>{goMonth(+day.slice(0,4),+day.slice(5,7)-1+ +x.m);render()});
+on('[data-n]',x=>{const d=date(day);d.setDate(d.getDate()+ +x.n);day=ymd(d);render()});
+on('[data-f]',x=>{filter=filter==x.f?'':x.f;render()});on('[data-day]',x=>{day=x.day;render()});
+on('#add',()=>form());on('#addrec',()=>recForm());on('#fwdrec',forward);
+on('#pick',()=>{const d=sheet(T('เลือกเดือนและปี','Month & year'),`<label class="f">${T('ปี (ค.ศ.)','Year')}<input id="yr" type="number" value="${day.slice(0,4)}" min="2000" max="2100"></label><div class="cal" style="grid-template-columns:repeat(3,1fr)">${Array.from({length:12},(_,i)=>`<button data-mm="${i}">${new Date(2023,i,1).toLocaleDateString(loc(),{month:'short'})}</button>`).join('')}</div>`);$$('[data-mm]',d).forEach(b=>b.onclick=()=>{goMonth(+$('#yr',d).value||+day.slice(0,4),+b.dataset.mm);d.close();render()})});
+$$('[data-c]',el).forEach(c=>c.onchange=()=>tick(D.rec[m].find(r=>r.id==c.dataset.c),c.checked));
+$$('.swipe',el).forEach(s=>{let x;const t=D.tx.find(t=>t.id==s.dataset.id),c=$('.card',s);c.onpointerdown=e=>{if(e.target.tagName=='INPUT'){x=null;return}x=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointerup=e=>{if(x==null)return;const dx=e.clientX-x;if(dx<-40)s.classList.add('open');else if(dx>-10)s.classList.remove('open')};
+const r=(D.rec[m]||[]).find(r=>r.id==s.dataset.rid);if(r){$('[data-e]',s).onclick=()=>recForm(r);$('[data-r]',s).onclick=()=>delRec(r);return}$('[data-e]',s).onclick=()=>form(t);$('[data-r]',s).onclick=()=>{if(confirm(T('ลบรายการนี้?','Delete this item?'))){D.tx=D.tx.filter(y=>y!=t);save()}}})}
+const csv=()=>{const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};return['date,time,type,category,name,note,amount,currency',...[...D.tx].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[q(t.date.slice(0,10)),q(t.date.slice(11)),q(t.type=='in'?T('รายรับ','Income'):T('รายจ่าย','Expense')),q(catName(cat(t.cat))),q(t.name),q(t.note),t.amt,S.cur].join(','))].join('\r\n')};
+TABS.push({name:()=>'Cashflow',icon:'wallet',render,csv,dropCat:id=>{[...D.tx,...Object.values(D.rec).flat()].forEach(t=>{if(t.cat==id)t.cat='other'});store('fin.tab1',D)}});
+})();
+(()=>{
+PATHS.target='M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z';
+PATHS.star='M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z';
+const D=load('fin.tab2',{goals:[]}),P=n=>String(n).padStart(2,'0');
+let filter='all';
+const stamp=()=>{const d=new Date();return`${d.getFullYear()}-${P(d.getMonth()+1)}-${P(d.getDate())}T${P(d.getHours())}:${P(d.getMinutes())}`};
+const cents=n=>Math.round(n*100);
+const bal=g=>g.tx.reduce((a,t)=>a+cents(t.amt),0)/100;
+const save=()=>{store('fin.tab2',D);draw()};
+const fdate=(s,o={dateStyle:'medium'})=>new Date(s.length>10?s:s+'T12:00').toLocaleDateString(loc(),o);
+const typeName=g=>g.type=='wish'?'Wishlist saving':'Normal saving';
+const amtInput=(label,name,v='',max='')=>`<label class="f">${label} *<input name="${name}" type="number" inputmode="decimal" step="0.01" min="0.01"${max===''?'':` max="${max}"`} required value="${v}"></label>`;
+const submit=(d,fn)=>$('form',d).onsubmit=e=>{e.preventDefault();fn(e.target.elements);d.close();save()};
+function goalForm(type,g){const today=stamp().slice(0,10);
+const d=sheet(g?T('แก้ไขเป้าหมาย','Edit goal'):typeName({type}),`<form>${g?`<p class="mut">${T('ประเภท','Type')}: ${typeName(g)}</p>`:''}
+<label class="f">${T('ชื่อรายการ','Name')} *<input name="nm" required pattern=".*\\S.*" maxlength="60" value="${esc(g?.name)}"></label>
+${amtInput(T('ยอดเป้าหมาย','Target amount'),'a',g?.target??'')}
+${type=='wish'?`<label class="f">${T('วันที่สิ้นสุด','End date')} *<input name="end" type="date" required${g?'':` min="${today}"`} value="${g?.end||''}"></label><p class="mut">${T('ออมแบบนี้ถอนเงินไม่ได้','This goal does not allow withdrawals')}</p>`:''}
+<button class="main full">${T('บันทึก','Save')}</button></form>`);
+submit(d,f=>{const o={name:f.nm.value.trim(),target:cents(f.a.value)/100,end:f.end?.value||''};if(g)Object.assign(g,o);else{D.goals.push({id:uid(),type,done:false,tx:[],...o});filter='all'}})}
+function pickType(){const d=sheet(T('เพิ่มเป้าหมาย','Add a new Goal'),`<div class="types"><div><button class="full line" data-new="wish">Wishlist saving</button><p class="mut">${T('กำหนดยอดและวันสิ้นสุด ถอนไม่ได้','Target and end date, no withdrawals')}</p></div><div><button class="full line" data-new="normal">Normal saving</button><p class="mut">${T('กำหนดยอด ไม่มีวันสิ้นสุด ฝากและถอนได้','Target without end date, deposit and withdraw')}</p></div></div>`);
+$$('[data-new]',d).forEach(b=>b.onclick=()=>goalForm(b.dataset.new))}
+function money_(g,out){const label=out?T('ถอน','Withdraw'):T('ฝาก','Deposit');
+const d=sheet(`${label}: ${esc(g.name)}`,`<form>${amtInput(T('จำนวนเงิน','Amount'),'a','',out?bal(g):'')}<p class="mut">${T('บันทึกแล้วแก้ไขหรือลบไม่ได้','Saved entries cannot be edited or deleted')}</p><button class="main full">${label}</button></form>`);
+submit(d,f=>g.tx.push({at:stamp(),amt:(out?-1:1)*cents(f.a.value)/100}))}
+function log(g){sheet(esc(g.name),g.tx.length?`<div class="log">${[...g.tx].reverse().map(t=>`<span>${t.amt<0?T('ถอน','Withdraw'):T('ฝาก','Deposit')}</span><span class="mut">${fdate(t.at,{day:'numeric',month:'short',year:'2-digit'})} ${t.at.slice(11)}</span><b>${t.amt<0?'-':'+'}${money(Math.abs(t.amt))}</b>`).join('')}</div>`:`<p class="mut">${T('ยังไม่มีรายการ','No entries yet')}</p>`)}
+function card(g){const b=bal(g),p=Math.min(b/g.target*100,100),late=!g.done&&g.end&&g.end<stamp().slice(0,10)&&b<g.target;
+const act=(k,icon,label)=>`<button data-${k} aria-label="${label}"${k=='s'&&g.done?' class="on"':''}>${svg(icon)}</button>`;
+return`<div class="swipe${g.done?'':' g3'}" data-id="${g.id}"><div class="act">${act('s','star','achieved')}${g.done?'':act('e','edit','edit')}${act('r','trash','delete')}</div><div class="card goal" tabindex="0"><b>${esc(g.name)}</b><div class="kbar"><i style="width:${p}%"></i></div>
+<div class="row"><span>${T('ยอดปัจจุบัน','Saved')} <b>${money(b)}</b></span><span>${T('คงเหลือ','Left')} <b>${money(Math.max(cents(g.target)-cents(b),0)/100)}</b></span></div>
+${g.end?`<small class="end">${T('สิ้นสุด','Ends')} ${fdate(g.end)}${late?` <b>(${T('เกินกำหนด','Overdue')})</b>`:''}</small>`:''}
+${g.done?'':`<div class="row btns"><button class="main" data-in>${T('ฝาก','Deposit')}</button>${g.type=='normal'?`<button data-out${b>0?'':' disabled'}>${T('ถอน','Withdraw')}</button>`:''}</div>`}</div></div>`}
+function draw(){const el=$('#main'),list=D.goals.filter(g=>filter=='done'?g.done:!g.done&&(filter=='all'||g.type==filter));
+el.innerHTML=`<div class="seg gf">${[['all','All'],['wish','Wishlist'],['normal','Normal'],['done','Achieved']].map(([k,l])=>`<button class="${filter==k?'on':''}" data-gf="${k}">${l}</button>`).join('')}</div><button class="main full" id="gadd">${svg('plus')} ${T('เพิ่มเป้าหมาย','Add a new Goal')}</button>${list.map(card).join('')||`<p class="mut">${T('ยังไม่มีเป้าหมายในหมวดนี้','No goals here yet')}</p>`}`;
+$$('[data-gf]',el).forEach(b=>b.onclick=()=>{filter=b.dataset.gf;draw()});$('#gadd',el).onclick=pickType;
+$$('.swipe',el).forEach(s=>{const g=D.goals.find(g=>g.id==s.dataset.id),c=$('.card',s);let x=null,moved=false;
+const on=(q,f)=>{const b=$(q,s);if(b)b.onclick=e=>{e.stopPropagation();f()}};
+c.onpointerdown=e=>{moved=false;x=e.target.closest('button')?null:e.clientX;if(x!=null)c.setPointerCapture(e.pointerId)};
+c.onpointerup=e=>{if(x==null)return;const dx=e.clientX-x;moved=Math.abs(dx)>10;if(dx<-40)s.classList.add('open');else if(dx>10)s.classList.remove('open')};
+c.onclick=()=>{if(moved)return;if(s.classList.contains('open'))s.classList.remove('open');else log(g)};
+c.onkeydown=e=>{if(e.key=='Enter'&&e.target==c)log(g)};
+on('[data-in]',()=>money_(g,false));on('[data-out]',()=>money_(g,true));on('[data-e]',()=>goalForm(g.type,g));
+on('[data-s]',()=>{if(confirm(g.done?T('ย้ายกลับไปเป้าหมายที่กำลังออม?','Move back to active goals?'):T('ทำเป้าหมายนี้สำเร็จแล้ว?','Mark this goal as achieved?'))){g.done=!g.done;save()}});
+on('[data-r]',()=>{const b=bal(g);if(confirm((b>0?T(`เป้าหมายนี้มียอด ${money(b)} `,`This goal holds ${money(b)}. `):'')+T('ลบเป้าหมายและประวัติทั้งหมด?','Delete goal and its history?'))){D.goals=D.goals.filter(y=>y!=g);save()}})})}
+const csv=()=>{const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};return['goal,type,status,target,end_date,transaction,date,time,amount,currency',...D.goals.flatMap(g=>g.tx.map(t=>[q(g.name),q(typeName(g)),q(g.done?'Achieved':'Active'),g.target,q(g.end),q(t.amt<0?T('ถอน','Withdraw'):T('ฝาก','Deposit')),q(t.at.slice(0,10)),q(t.at.slice(11)),t.amt,S.cur].join(',')))].join('\r\n')};
+TABS.push({name:()=>'Goals',icon:'target',render:draw,csv,file:'finance-goals.csv',hide:['view','pct','cats']});
+})();
+(()=>{
+PATHS.bank='M3 10l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18';
+const D=load('fin.tab3',{banks:[]}),P=n=>String(n).padStart(2,'0');
+const TYPES={sav:['ออมทรัพย์','Savings'],fix:['ฝากประจำ','Fixed deposit'],cur:['กระแสรายวัน','Current'],ewallet:['e-Wallet','e-Wallet'],other:['อื่น ๆ','Other']};
+const typeName=b=>T(...(TYPES[b.type]||TYPES.other));
+const stamp=()=>{const d=new Date();return`${d.getFullYear()}-${P(d.getMonth()+1)}-${P(d.getDate())}T${P(d.getHours())}:${P(d.getMinutes())}`};
+const cents=n=>Math.round(n*100),sumc=b=>b.tx.reduce((a,t)=>a+cents(t.amt),0),bal=b=>sumc(b)/100;
+const kind=t=>t.open?T('ยอดเริ่มต้น','Opening balance'):t.amt<0?T('ถอน','Withdraw'):T('ฝาก','Deposit');
+const signed=n=>(n<0?'-':'+')+money(Math.abs(n));
+const save=()=>{store('fin.tab3',D);draw()};
+const amount=(min,max='')=>`<label class="f">${T('จำนวนเงิน','Amount')} *<input name="a" type="number" inputmode="decimal" step="0.01" min="${min}"${max===''?'':` max="${max}"`} required></label>`;
+const submit=(d,fn)=>$('form',d).onsubmit=e=>{e.preventDefault();fn(e.target.elements);d.close();save()};
+function bankForm(b){const d=sheet(b?T('แก้ไขบัญชี','Edit bank'):T('เพิ่มบัญชี','Add Bank'),`<form><label class="f">${T('ชื่อบัญชี','Account name')} *<input name="nm" required pattern=".*\\S.*" maxlength="60" value="${esc(b?.name)}"></label>
+<label class="f">${T('ประเภทบัญชี','Account type')}<select name="ty">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${b?.type==k?' selected':''}>${T(...v)}</option>`).join('')}</select></label>
+${b?'':amount(0)}<button class="main full">${T('บันทึก','Save')}</button></form>`);
+submit(d,f=>{const o={name:f.nm.value.trim(),type:f.ty.value};if(b)Object.assign(b,o);else D.banks.push({id:uid(),...o,tx:[{at:stamp(),amt:cents(f.a.value)/100,open:true,name:'',note:''}]})})}
+function move(b,out){const label=out?T('ถอน','Withdraw'):T('ฝาก','Deposit');
+const d=sheet(`${label}: ${esc(b.name)}`,`<form><label class="f">${T('ชื่อรายการ (ไม่บังคับ)','Name (optional)')}<input name="nm" maxlength="60"></label>${amount(0.01,out?bal(b):'')}<label class="f">${T('บันทึกช่วยจำ','Note')}<input name="no" maxlength="200"></label><p class="mut">${T('บันทึกแล้วแก้ไขหรือลบรายการไม่ได้','Saved entries cannot be edited or deleted')}</p><button class="main full">${label}</button></form>`);
+submit(d,f=>b.tx.push({at:stamp(),amt:(out?-1:1)*cents(f.a.value)/100,name:f.nm.value.trim(),note:f.no.value.trim()}))}
+function log(b){sheet(esc(b.name),`<div class="blog">${[...b.tx].reverse().map(t=>`<span>${esc(t.name||kind(t))}${t.note?`<small>${esc(t.note)}</small>`:''}</span><span class="mut">${new Date(t.at).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'2-digit'})} ${t.at.slice(11)}</span><b>${signed(t.amt)}</b>`).join('')}</div>`)}
+const card=b=>`<div class="swipe" data-id="${b.id}"><div class="act"><button data-e aria-label="edit">${svg('edit')}</button><button data-r aria-label="delete">${svg('trash')}</button></div><div class="card bank" tabindex="0"><div class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(typeName(b))}</small></span><b class="amt">${money(bal(b))}</b></div><div class="row btns"><button class="main" data-in>+ ${T('ฝาก','Deposit')}</button><button data-out${bal(b)>0?'':' disabled'}>– ${T('ถอน','Withdraw')}</button></div></div></div>`;
+function draw(){const el=$('#main');
+el.innerHTML=`<div class="box total"><span class="mut">${T('ยอดเงินฝากทุกบัญชี','Total of all accounts')}</span><b>${money(D.banks.reduce((a,b)=>a+sumc(b),0)/100)}</b></div><button class="main full" id="badd">${svg('plus')} ${T('เพิ่มบัญชี','Add Bank')}</button>${D.banks.map(card).join('')||`<p class="mut">${T('ยังไม่มีบัญชี กดปุ่มเพิ่มบัญชีเพื่อเริ่ม','No accounts yet. Add a bank to start')}</p>`}`;
+$('#badd',el).onclick=()=>bankForm();
+$$('.swipe',el).forEach(s=>{const b=D.banks.find(b=>b.id==s.dataset.id),c=$('.card',s);let x=null,moved=false;
+const on=(q,f)=>$(q,s).onclick=e=>{e.stopPropagation();f()};
+c.onpointerdown=e=>{moved=false;x=e.target.closest('button')?null:e.clientX;if(x!=null)c.setPointerCapture(e.pointerId)};
+c.onpointerup=e=>{if(x==null)return;const dx=e.clientX-x;moved=Math.abs(dx)>10;if(dx<-40)s.classList.add('open');else if(dx>10)s.classList.remove('open')};
+c.onclick=()=>{if(moved)return;if(s.classList.contains('open'))s.classList.remove('open');else log(b)};
+c.onkeydown=e=>{if(e.key=='Enter'&&e.target==c)log(b)};
+on('[data-in]',()=>move(b,false));on('[data-out]',()=>move(b,true));on('[data-e]',()=>bankForm(b));
+on('[data-r]',()=>{if(confirm(T(`ลบบัญชีนี้ (ยอด ${money(bal(b))}) และประวัติทั้งหมด?`,`Delete this account (balance ${money(bal(b))}) and its history?`))){D.banks=D.banks.filter(y=>y!=b);save()}})})}
+const csv=()=>{const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};return['account,account_type,transaction,name,note,date,time,amount,currency',...D.banks.flatMap(b=>b.tx.map(t=>[q(b.name),q(typeName(b)),q(kind(t)),q(t.name),q(t.note),q(t.at.slice(0,10)),q(t.at.slice(11)),t.amt,S.cur].join(',')))].join('\r\n')};
+TABS.push({name:()=>'Banks',icon:'bank',render:draw,csv,file:'finance-banks.csv',hide:['view','pct','cats']});
+})();
+(()=>{
+const D=load('fin.tab4',{cards:[]}),P=n=>String(n).padStart(2,'0');
+const TYPES=['Visa','Mastercard','JCB','UnionPay','American Express'],NEAR=3;
+const ymd=d=>`${d.getFullYear()}-${P(d.getMonth()+1)}-${P(d.getDate())}`;
+const stamp=()=>{const d=new Date();return`${ymd(d)}T${P(d.getHours())}:${P(d.getMinutes())}`};
+const cents=n=>Math.round(n*100),owedc=c=>-c.tx.reduce((a,t)=>a+cents(t.amt),0),owed=c=>owedc(c)/100;
+// วันที่ n ของเดือน ถ้าเดือนนั้นไม่มีใช้วันสิ้นเดือน; next = วันแรกที่ >= from (strict: > from)
+const next=(from,n,strict)=>{const y=+from.slice(0,4),m=+from.slice(5,7)-1;for(let i=0;;i++){const s=ymd(new Date(y,m+i,Math.min(n,new Date(y,m+i+1,0).getDate())));if(strict?s>from:s>=from)return s}};
+// ยอดจ่ายหักรายการเก่าสุดก่อน แล้วดูรายการแรกที่ยังค้าง
+function status(c){const today=ymd(new Date());let paid=c.tx.reduce((a,t)=>a+(t.amt>0?cents(t.amt):0),0),used=0;
+const t=c.tx.find(t=>t.amt<0&&(used-=cents(t.amt))>paid);
+if(!t)return{rank:2,due:next(today,c.due)};
+const at=t.at.slice(0,10),cut=t.open?at:next(at,c.cut),billed=t.open||cut<today,due=next(cut,c.due,!t.open);
+const days=Math.round((new Date(due+'T12:00')-new Date(today+'T12:00'))/864e5);
+return{due,rank:!billed?2:days<0?0:days<=NEAR?1:2}}
+const kind=t=>t.open?T('ยอดยกมา','Opening balance'):t.amt<0?T('ใช้จ่าย','Spend'):T('ชำระบิล','Bill payment');
+const signed=n=>(n<0?'-':'+')+money(Math.abs(n));
+const fdate=s=>new Date(s+'T12:00').toLocaleDateString(loc(),{day:'numeric',month:'short',year:'2-digit'});
+const save=()=>{store('fin.tab4',D);draw()};
+const amount=(label,name,min,v='',req=true,max='')=>`<label class="f">${label}${req?' *':''}<input name="${name}" type="number" inputmode="decimal" step="0.01" min="${min}"${max===''?'':` max="${max}"`} value="${v}"${req?' required':''}></label>`;
+const text=(label,name,req,v='',len=60)=>`<label class="f">${label}${req?' *':''}<input name="${name}" maxlength="${len}" value="${esc(v)}"${req?' required pattern=".*\\S.*"':''}></label>`;
+const days=(label,name,v)=>`<label class="f">${label} *<select name="${name}" required><option value="">–</option>${Array.from({length:31},(_,i)=>`<option${v==i+1?' selected':''}>${i+1}</option>`).join('')}</select></label>`;
+const submit=(d,fn)=>$('form',d).onsubmit=e=>{e.preventDefault();fn(e.target.elements);d.close();save()};
+function cardForm(c){const d=sheet(c?T('แก้ไขบัตร','Edit card'):T('เพิ่มบัตร','Add Card'),`<form>${text(T('ชื่อบัตร','Card name'),'nm',true,c?.name)}
+<label class="f">${T('ประเภทบัตร','Card type')}<select name="ty">${TYPES.map(k=>`<option${c?.type==k?' selected':''}>${k}</option>`).join('')}</select></label>
+${c?'':amount(T('ยอดใช้จ่ายปัจจุบัน','Current spend'),'a',0,'',false)}${amount(T('วงเงินบัตร','Credit limit'),'l',0.01,c?.limit??'')}
+${days(T('วันตัดยอด (ทุกเดือน)','Statement day'),'cut',c?.cut)}${days(T('วันครบกำหนดชำระ (ทุกเดือน)','Payment due day'),'due',c?.due)}
+<button class="main full">${T('บันทึก','Save')}</button></form>`);
+submit(d,f=>{const o={name:f.nm.value.trim(),type:f.ty.value,limit:cents(f.l.value)/100,cut:+f.cut.value,due:+f.due.value};
+if(c)Object.assign(c,o);else{const a=cents(f.a.value)/100;D.cards.push({id:uid(),...o,tx:a>0?[{at:stamp(),amt:-a,open:true,name:'',note:''}]:[]})}})}
+function spend(c){const d=sheet(`${T('ใช้จ่ายผ่านบัตร','Card Spend')}: ${esc(c.name)}`,`<form>${text(T('รายการใช้จ่าย','Item'),'nm',true)}${amount(T('ยอดใช้จ่าย','Amount'),'a',0.01)}<p class="mut" id="over" hidden><b>${T('เกินวงเงิน','Over limit')}</b></p><p class="mut">${T('บันทึกแล้วแก้ไขหรือลบรายการไม่ได้','Saved entries cannot be edited or deleted')}</p><button class="main full">${T('ใช้จ่ายผ่านบัตร','Card Spend')}</button></form>`);
+$('[name=a]',d).oninput=e=>$('#over',d).hidden=owedc(c)+cents(e.target.value)<=cents(c.limit);
+submit(d,f=>c.tx.push({at:stamp(),amt:-cents(f.a.value)/100,name:f.nm.value.trim(),note:''}))}
+function pay(c){let full=true;const all=owed(c),d=sheet(`${T('ชำระบิลบัตร','Pay Bill')}: ${esc(c.name)}`,`<form><div class="seg gf"><button type="button" data-p="1">${T('จ่ายเต็ม','Pay in full')}</button><button type="button" data-p="">${T('จ่ายบางส่วน','Pay part')}</button></div>${amount(T('ยอดที่จ่าย','Amount'),'a',0.01,all,true,all)}${text(T('หมายเหตุ','Note'),'no',false,'',200)}<p class="mut" id="left"></p><p class="mut">${T('บันทึกแล้วแก้ไขหรือลบรายการไม่ได้','Saved entries cannot be edited or deleted')}</p><button class="main full">${T('ชำระบิลบัตร','Pay Bill')}</button></form>`);
+const a=$('[name=a]',d),left=()=>$('#left',d).textContent=`${T('คงค้างหลังชำระ','Remaining after payment')} ${money((cents(all)-cents(a.value))/100)}`;
+const paint=()=>{$$('[data-p]',d).forEach(b=>b.classList.toggle('on',!!b.dataset.p==full));a.readOnly=full;a.value=full?all:'';left()};
+$$('[data-p]',d).forEach(b=>b.onclick=()=>{full=!!b.dataset.p;paint()});a.oninput=left;paint();
+submit(d,f=>c.tx.push({at:stamp(),amt:cents(f.a.value)/100,name:'',note:f.no.value.trim()}))}
+function log(c){sheet(esc(c.name),c.tx.length?`<div class="blog">${[...c.tx].reverse().map(t=>`<span>${esc(t.name||kind(t))}${t.note?`<small>${esc(t.note)}</small>`:''}</span><span class="mut">${fdate(t.at.slice(0,10))} ${t.at.slice(11)}</span><b>${signed(t.amt)}</b>`).join('')}</div>`:`<p class="mut">${T('ยังไม่มีรายการ','No entries yet')}</p>`)}
+const card=({c,s})=>{const o=owed(c),over=owedc(c)>cents(c.limit);return`<div class="swipe${['  late','  near',''][s.rank]}" data-id="${c.id}"><div class="act"><button data-e aria-label="edit">${svg('edit')}</button><button data-r aria-label="delete">${svg('trash')}</button></div><div class="card cc" tabindex="0"><b class="nm">${esc(c.name)}</b><small>${esc(c.type)}</small>
+<div class="kbar"><i style="width:${Math.min(o/c.limit*100,100)}%"></i></div><div class="row"><span>${T('ใช้ไป','Used')} <b>${money(o)}</b></span><span>${T('วงเงิน','Limit')} <b>${money(c.limit)}</b></span></div>
+<small>${T('ครบกำหนด','Due')} ${fdate(s.due)}${over?` <b>(${T('เกินวงเงิน','Over limit')})</b>`:''}</small>
+<div class="row btns"><button class="main" data-spend>${T('ใช้จ่ายผ่านบัตร','Card Spend')}</button><button data-pay${o>0?'':' disabled'}>${T('ชำระบิลบัตร','Pay Bill')}</button></div></div></div>`};
+function draw(){const el=$('#main'),list=D.cards.map(c=>({c,s:status(c)})).sort((a,b)=>a.s.rank-b.s.rank||(a.s.rank<2?a.s.due.localeCompare(b.s.due):0));
+el.innerHTML=`<div class="box total"><span class="mut">${T('ยอดใช้จ่ายรวมทุกบัตร','Total spend, all cards')}</span><b>${money(D.cards.reduce((a,c)=>a+owedc(c),0)/100)}</b></div><button class="main full" id="badd">${svg('plus')} ${T('เพิ่มบัตร','Add Card')}</button>${list.map(card).join('')||`<p class="mut">${T('ยังไม่มีบัตร กดปุ่มเพิ่มบัตรเพื่อเริ่ม','No cards yet. Add a card to start')}</p>`}`;
+$('#badd',el).onclick=()=>cardForm();
+$$('.swipe',el).forEach(s=>{const c=D.cards.find(c=>c.id==s.dataset.id),k=$('.card',s);let x=null,moved=false;
+const on=(q,f)=>$(q,s).onclick=e=>{e.stopPropagation();f()};
+k.onpointerdown=e=>{moved=false;x=e.target.closest('button')?null:e.clientX;if(x!=null)k.setPointerCapture(e.pointerId)};
+k.onpointerup=e=>{if(x==null)return;const dx=e.clientX-x;moved=Math.abs(dx)>10;if(dx<-40)s.classList.add('open');else if(dx>10)s.classList.remove('open')};
+k.onclick=()=>{if(moved)return;if(s.classList.contains('open'))s.classList.remove('open');else log(c)};
+k.onkeydown=e=>{if(e.key=='Enter'&&e.target==k)log(c)};
+on('[data-spend]',()=>spend(c));on('[data-pay]',()=>pay(c));on('[data-e]',()=>cardForm(c));
+on('[data-r]',()=>{if(confirm(T(`ลบบัตรนี้ (ยอดค้าง ${money(owed(c))}) และประวัติทั้งหมด?`,`Delete this card (outstanding ${money(owed(c))}) and its history?`))){D.cards=D.cards.filter(y=>y!=c);save()}})})}
+const csv=()=>{const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};return['card,card_type,transaction,name,note,date,time,amount,currency,credit_limit,statement_day,due_day',...D.cards.flatMap(c=>c.tx.map(t=>[q(c.name),q(c.type),q(kind(t)),q(t.name),q(t.note),q(t.at.slice(0,10)),q(t.at.slice(11)),t.amt,S.cur,c.limit,c.cut,c.due].join(',')))].join('\r\n')};
+TABS.push({name:()=>'Credit Card',icon:'💳',render:draw,csv,file:'finance-cards.csv',hide:['view','pct','cats']});
+})();
+(()=>{
+PATHS.trip='M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z';
+const DEF=[['stay','ที่พัก','Hotel','🏠'],['eat','อาหาร','Food','🍜'],['move','เดินทาง','Transport','🚗'],['buy','ช้อปปิ้ง','Shopping','🛒'],['other','อื่น ๆ','Other','📦']].map(([id,th,en,icon])=>({id,th,en,icon}));
+const D=Object.assign({trips:[],cats:DEF},load('fin.tab5',{})),P=n=>String(n).padStart(2,'0');
+const CUR=['THB','KRW','JPY','USD','EUR','GBP','CNY','HKD','TWD','SGD','VND','MYR','CHF','AUD'];
+let filter='on',open='';
+const save=()=>{store('fin.tab5',D);draw()};
+const now=()=>{const d=new Date();return`${d.getFullYear()}-${P(d.getMonth()+1)}-${P(d.getDate())}T${P(d.getHours())}:${P(d.getMinutes())}`};
+const cents=n=>Math.round(n*100),sum=(l,f=()=>true)=>l.reduce((a,x)=>a+(f(x)?cents(x.amt):0),0)/100;
+const cash=t=>(cents(sum(t.ex))-cents(sum(t.tx,x=>x.pay=='cash')))/100;
+const fmt=(n,c)=>new Intl.NumberFormat(loc(),{style:'currency',currency:c,currencyDisplay:'narrowSymbol'}).format(n);
+const step=c=>new Intl.NumberFormat('en',{style:'currency',currency:c}).resolvedOptions().maximumFractionDigits?'0.01':'1';
+const fdate=s=>new Date(s.slice(0,10)+'T12:00').toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'});
+const range=t=>`${fdate(t.start)} – ${fdate(t.end)}`;
+const cOf=id=>D.cats.find(c=>c.id==id)||D.cats.find(c=>c.id=='other')||DEF[4];
+const payName=p=>p=='cash'?T('เงินสด','Cash'):T('บัตรเครดิต','Credit card');
+const field=(label,name,type,v='',extra='required')=>`<label class="f">${label}${extra.includes('required')?' *':''}<input name="${name}" type="${type}" value="${esc(v)}" ${extra}></label>`;
+const nameField=v=>field(T('ชื่อรายการ','Name'),'nm','text',v,'required pattern=".*\\S.*" maxlength="60"');
+const amtField=(label,name,c,v='',req=true)=>field(`${label} (${c})`,name,'number',v,`inputmode="decimal" step="${step(c)}" min="${step(c)}"${req?' required':''}`);
+const acts=(...a)=>`<div class="act">${a.map(([k,i,l])=>`<button data-${k} aria-label="${l}">${svg(i)}</button>`).join('')}</div>`;
+const ED=['e','edit','edit'],RM=['r','trash','delete'];
+function formSheet(title,body,fn,btn=T('บันทึก','Save')){const d=sheet(title,`<form>${body}<p class="mut" id="err" role="alert"></p><button class="main full">${btn}</button></form>`);
+$('form',d).onsubmit=e=>{e.preventDefault();const err=fn(e.target.elements);if(err){$('#err',d).innerHTML=`<b>${err}</b>`;return}d.close();save()};return d}
+function tripForm(t){const locked=t&&(t.tx.length||t.ex.length||Object.keys(t.budget).length),sel=t?.cur||S.cur;
+const d=formSheet(t?T('แก้ไขทริป','Edit trip'):T('เพิ่มทริป','Add Trip'),`${field(T('ชื่อทริป','Trip name'),'nm','text',t?.name,'required pattern=".*\\S.*" maxlength="60"')}${field(T('วันเริ่มเดินทาง','Start date'),'s','date',t?.start)}${field(T('วันสิ้นสุด','End date'),'en','date',t?.end)}
+<label class="f">${T('สกุลเงิน','Currency')}<select name="c"${locked?' disabled':''}>${CUR.map(c=>`<option${c==sel?' selected':''}>${c}</option>`).join('')}</select></label>${locked?`<p class="mut">${T('มีรายการหรืองบแล้ว จึงเปลี่ยนสกุลเงินไม่ได้','Currency is locked once entries or budgets exist')}</p>`:''}`,
+f=>{if(f.en.value<f.s.value)return T('วันสิ้นสุดต้องไม่ก่อนวันเริ่ม','End date is before start date');const o={name:f.nm.value.trim(),start:f.s.value,end:f.en.value,cur:f.c.value};
+if(t)Object.assign(t,o);else{D.trips.push({id:uid(),done:false,budget:{},ex:[],tx:[],...o});filter='on'}})}
+function expForm(t,x){const c=cOf(x?.cat||D.cats[0].id).id;
+formSheet(x?T('แก้ไขค่าใช้จ่าย','Edit expense'):T('บันทึกค่าใช้จ่าย','Add expense'),`${nameField(x?.name)}<p class="mut">${T('หมวดหมู่','Category')}</p><div class="pick">${D.cats.map(k=>`<label><input type="radio" name="c" value="${esc(k.id)}"${k.id==c?' checked':''}><span>${svg(k.icon)}<small>${esc(catName(k))}</small></span></label>`).join('')}</div>
+<p class="mut">${T('จ่ายด้วย','Paid with')} · ${T('เงินสดเหลือ','Cash left')} ${fmt(cash(t),t.cur)}</p><div class="pick two">${['cash','card'].map(p=>`<label><input type="radio" name="p" value="${p}"${p==(x?.pay||'cash')?' checked':''}><span>${payName(p)}</span></label>`).join('')}</div>
+${amtField(T('จำนวนเงิน','Amount'),'a',t.cur,x?.amt)}${field(T('วันที่และเวลา','Date & time'),'d','datetime-local',x?.date||now())}${field(T('บันทึกช่วยจำ','Note'),'no','text',x?.note,'maxlength="200"')}`,
+f=>{const o={name:f.nm.value.trim(),cat:f.c.value,pay:f.p.value,amt:cents(f.a.value)/100,date:f.d.value,note:f.no.value.trim()};
+if(o.pay=='cash'&&cents(o.amt)>cents(cash(t))+(x?.pay=='cash'?cents(x.amt):0))return T('เงินสดไม่พอ กรุณาเพิ่มรายการแลกเงินก่อน หรือเลือกบัตรเครดิต','Not enough cash. Add an exchange first or pay by card');
+if(x)Object.assign(x,o);else t.tx.push({id:uid(),...o})})}
+const short=()=>T('เงินสดจะติดลบ เพราะมีการใช้เงินสดไปแล้ว','Cash would go negative: it is already spent');
+function exForm(t,x){formSheet(x?T('แก้ไขการแลกเงิน','Edit exchange'):T('แลกเงินสด','Cash exchange'),`${amtField(T('ยอดที่ได้รับ','Amount received'),'a',t.cur,x?.amt)}${amtField(T('จ่ายเป็นเงินบาท ไม่บังคับ','THB paid, optional'),'b','THB',x?.thb||'',false)}${field(T('วันที่และเวลา','Date & time'),'d','datetime-local',x?.at||now())}${field(T('บันทึกช่วยจำ','Note'),'no','text',x?.note,'maxlength="200"')}`,
+f=>{const o={amt:cents(f.a.value)/100,thb:cents(f.b.value)/100,at:f.d.value,note:f.no.value.trim()};
+if(x&&cents(cash(t))-cents(x.amt)+cents(o.amt)<0)return short();if(x)Object.assign(x,o);else t.ex.push({id:uid(),...o})})}
+function budgetForm(t){formSheet(T('ตั้งงบประมาณ','Set budget'),D.cats.map(c=>amtField(esc(catName(c)),'b_'+c.id,t.cur,t.budget[c.id]??'',false)).join(''),
+f=>{t.budget={};D.cats.forEach(c=>{const v=cents(f['b_'+c.id].value)/100;if(v>0)t.budget[c.id]=v})})}
+function catForm(){const d=sheet(T('หมวดหมู่ของทริป','Trip categories'),`<form>${field(T('ชื่อหมวดใหม่','Category name'),'n','text','','required pattern=".*\\S.*" maxlength="30"')}<div class="pick six">${ICONS.map((i,n)=>`<label><input type="radio" name="i" value="${i}" aria-label="${i}"${n?'':' checked'}><span>${svg(i)}</span></label>`).join('')}</div><button class="full line">${svg('plus')} ${T('เพิ่มหมวด','Add category')}</button></form>${D.cats.map(c=>`<div class="item"><span class="ic">${svg(c.icon)}</span><span class="grow">${esc(catName(c))}</span>${c.id=='other'?'':`<button data-del="${esc(c.id)}" aria-label="delete">${svg('trash')}</button>`}</div>`).join('')}`);
+$('form',d).onsubmit=e=>{e.preventDefault();const f=e.target.elements,n=f.n.value.trim();D.cats.push({id:uid(),th:n,en:n,icon:f.i.value});save();catForm()};
+$$('[data-del]',d).forEach(b=>b.onclick=()=>{if(!confirm(T('ลบหมวดนี้? รายการของทุกทริปจะย้ายไป "อื่น ๆ" และงบของหมวดนี้จะถูกลบ','Delete? Items in all trips move to "Other" and its budgets are removed')))return;const id=b.dataset.del;D.cats=D.cats.filter(c=>c.id!=id);D.trips.forEach(t=>{delete t.budget[id];t.tx.forEach(x=>{if(x.cat==id)x.cat='other'})});save();catForm()})}
+function swipe(s,tap){const c=$('.card',s);let x=null,moved=false;
+c.onpointerdown=e=>{moved=false;x=e.target.closest('button')?null:e.clientX;if(x!=null)c.setPointerCapture(e.pointerId)};
+c.onpointerup=e=>{if(x==null)return;const dx=e.clientX-x;moved=Math.abs(dx)>10;if(dx<-40)s.classList.add('open');else if(dx>10)s.classList.remove('open')};
+c.onclick=e=>{if(moved||e.target.closest('button'))return;if(s.classList.contains('open'))s.classList.remove('open');else if(tap)tap()};
+c.onkeydown=e=>{if(e.key=='Enter'&&e.target==c&&tap)tap()}}
+const on=(s,q,f)=>{const b=$(q,s);if(b)b.onclick=f};
+const delTrip=t=>{if(confirm(T('ลบทริปนี้และรายการทั้งหมด?','Delete this trip and all its entries?'))){D.trips=D.trips.filter(y=>y!=t);save()}};
+const show=id=>{open=id;draw();scrollTo(0,0)};
+const baht=t=>{const r=t.cur=='THB'?1:t.rate;if(!r)return null;const card=sum(t.tx,x=>x.pay=='card'),cr=card&&t.cur!='THB'&&t.cardThb!=null?t.cardThb/card:r;
+const calc=f=>Math.round(t.tx.reduce((a,x)=>a+(f(x)?x.amt*(x.pay=='card'?cr:r):0),0)*100)/100;return{calc,total:calc(()=>true)}};
+function summaryHtml(t){const b=baht(t);if(!b)return`<p class="mut">${T('ยังไม่ได้ใส่อัตราแลกเปลี่ยน','No exchange rate yet')}</p>`;const line=(n,v)=>`<div class="row bl"><span class="grow">${n}</span><span>${fmt(v,'THB')}</span></div>`;
+return`<div class="box"><span class="mut">${T('ค่าใช้จ่ายรวมเป็นเงินบาท','Total spent in THB')}</span><div class="net">${fmt(b.total,'THB')}</div>${t.cur=='THB'?'':`<p class="mut">1 ${t.cur} = ${t.rate} THB</p>`}${D.cats.map(c=>{const v=b.calc(x=>cOf(x.cat).id==c.id);return v?line(esc(catName(c)),v):''}).join('')}<hr>${['cash','card'].map(p=>line(payName(p),b.calc(x=>x.pay==p))).join('')}</div>`}
+const summary=t=>sheet(esc(t.name),summaryHtml(t));
+function finish(t){if(t.cur=='THB'){if(confirm(T('จบทริปนี้? ย้ายกลับเป็น Ongoing ไม่ได้','Complete this trip? It cannot be moved back'))){t.done=true;save();summary(t)}return}
+const l=t.ex.filter(x=>x.thb>0),avg=l.length?+(sum(l.map(x=>({amt:x.thb})))/sum(l)).toPrecision(6):'';
+formSheet(t.done?T('อัตราแลกเปลี่ยน','Exchange rate'):T('จบทริป','Complete trip'),`${field(`${T('บาทต่อ 1','THB per 1')} ${t.cur}`,'r','number',t.rate??avg,'inputmode="decimal" step="any" min="0.000001" required')}${amtField(T('ยอดบัตรเครดิตจริงรวมเป็นบาท ไม่บังคับ','Actual card total in THB, optional'),'k','THB',t.cardThb??'',false)}${t.done?'':`<p class="mut">${T('จบแล้วย้ายกลับเป็น Ongoing ไม่ได้','A completed trip cannot be moved back')}</p>`}`,
+f=>{const first=!t.done;t.rate=+f.r.value;if(f.k.value==='')delete t.cardThb;else t.cardThb=cents(f.k.value)/100;t.done=true;if(first)setTimeout(()=>summary(t))},t.done?undefined:'Completed')}
+function list(el){const today=now().slice(0,10),past=t=>t.end<today,l=D.trips.filter(t=>t.done==(filter=='done')).sort((a,b)=>filter=='done'?b.end.localeCompare(a.end):past(a)-past(b)||(past(a)?b.end.localeCompare(a.end):a.start.localeCompare(b.start)));
+el.innerHTML=`<div class="seg tf">${[['on','Ongoing trip'],['done','Completed trip']].map(([k,n])=>`<button class="${filter==k?'on':''}" data-tf="${k}">${n}</button>`).join('')}</div>${filter=='done'?'':`<button class="main full" id="tadd">${svg('plus')} ${T('เพิ่มทริป','Add Trip')}</button>`}${l.map(t=>`<div class="swipe${t.done?'':' g3'}" data-id="${t.id}">${acts(...(t.done?[ED,RM]:[['ok','star','completed'],ED,RM]))}<div class="card trip" tabindex="0"><b class="nm">${esc(t.name)}</b><small>${range(t)}</small><div class="row sumr"><span>${T('ใช้ไป','Spent')} <b>${fmt(sum(t.tx),t.cur)}</b></span><span>${T('เงินสดเหลือ','Cash left')} <b>${fmt(cash(t),t.cur)}</b></span></div>${t.done?`<p class="thb">${baht(t)?`${T('รวมเป็นเงินบาท','Total in THB')} <b>${fmt(baht(t).total,'THB')}</b>`:T('ยังไม่ได้ใส่อัตราแลกเปลี่ยน','No exchange rate yet')}</p>`:`<button class="main full" data-add>${T('บันทึกค่าใช้จ่าย','Add expense')}</button>`}</div></div>`).join('')||`<p class="mut">${filter=='done'?T('ยังไม่มีทริปที่จบแล้ว','No completed trips yet'):T('ยังไม่มีทริป กดเพิ่มทริปเพื่อเริ่ม','No trips yet. Add a trip to start')}</p>`}`;
+$$('[data-tf]',el).forEach(b=>b.onclick=()=>{filter=b.dataset.tf;draw()});on(el,'#tadd',()=>tripForm());
+$$('.swipe',el).forEach(s=>{const t=D.trips.find(t=>t.id==s.dataset.id);swipe(s,()=>show(t.id));on(s,'[data-add]',()=>expForm(t));on(s,'[data-e]',()=>tripForm(t));on(s,'[data-r]',()=>delTrip(t));on(s,'[data-ok]',()=>finish(t))})}
+function detail(el,t){const ro=t.done,m=n=>fmt(n,t.cur),total=sum(Object.values(t.budget).map(amt=>({amt}))),spent=sum(t.tx),desc=k=>(a,b)=>b[k].localeCompare(a[k]);
+const row=(kind,x,icon,title,sub,amt)=>{const body=`<div class="card row" tabindex="0"><span class="tile">${svg(icon)}</span><span class="grow"><b>${esc(title)}</b><small>${esc(sub)}</small>${x.note?`<small class="wrap">${esc(x.note)}</small>`:''}</span><b>${amt}</b></div>`;return`<div class="swipe" data-${kind}="${x.id}">${ro?'':acts(ED,RM)}${body}</div>`};
+el.innerHTML=`<button class="full" id="back">${svg('left')} ${T('กลับ','Back')}</button><h2 class="tname">${esc(t.name)}</h2><p class="mut">${range(t)} · ${t.cur}${ro?' · Completed':''}</p>
+<div class="box"><span class="mut">${T('เงินสดคงเหลือ','Cash left')}</span><div class="net">${m(cash(t))}</div><p class="mut">${T('แลกมาทั้งหมด','Exchanged')} ${m(sum(t.ex))}</p><p class="mut">${T('ใช้ไปทั้งหมด','Total spent')} <b>${m(spent)}</b> (${payName('cash')} ${m(sum(t.tx,x=>x.pay=='cash'))}, ${payName('card')} ${m(sum(t.tx,x=>x.pay=='card'))})</p></div>
+${ro?summaryHtml(t)+(t.cur=='THB'?'':`<button class="full line" id="rate">${T('แก้อัตราแลกเปลี่ยน','Edit exchange rate')}</button>`):`<button class="main full" id="xadd">${svg('plus')} ${T('บันทึกค่าใช้จ่าย','Add expense')}</button><button class="full line" id="cadd">${T('แลกเงินสด','Cash exchange')}</button><div class="row full"><button class="grow" id="bud">${T('ตั้งงบประมาณ','Set budget')}</button><button class="grow" id="cats">${T('หมวดหมู่','Categories')}</button></div>`}
+<h2>${T('งบประมาณ','Budget')}</h2>${total?`<p><b>${m(spent)}</b> / ${m(total)}${spent>total?` <b>(${T('เกินงบ','Over budget')})</b>`:''}</p>`:`<p class="mut">${T('ยังไม่ได้ตั้งงบ','No budget set')}</p>`}
+${D.cats.map(c=>{const b=t.budget[c.id]||0,u=sum(t.tx,x=>cOf(x.cat).id==c.id);if(!b&&!u)return'';return`<div class="row bl"><span class="grow">${esc(catName(c))}</span><span>${m(u)}${b?' / '+m(b):''}${b&&u>b?` <b>(${T('เกินงบ','Over')})</b>`:''}</span></div>${b?`<div class="meter"><i style="width:${Math.min(u/b*100,100)}%"></i></div>`:''}`}).join('')}
+<h2>${T('ค่าใช้จ่าย','Expenses')}</h2>${[...t.tx].sort(desc('date')).map(x=>row('x',x,cOf(x.cat).icon,x.name,`${catName(cOf(x.cat))} · ${payName(x.pay)} · ${fdate(x.date)} ${x.date.slice(11)}`,m(x.amt))).join('')||`<p class="mut">${T('ยังไม่มีรายการ','No entries yet')}</p>`}
+<h2>${T('การแลกเงิน','Cash exchanges')}</h2>${[...t.ex].sort(desc('at')).map(x=>row('c',x,'💰',T('แลกเงินสด','Cash exchange'),`${fdate(x.at)}${x.thb?' · '+fmt(x.thb,'THB'):''}`,'+'+m(x.amt))).join('')||`<p class="mut">${T('ยังไม่มีรายการ','No entries yet')}</p>`}`;
+on(el,'#back',()=>show(''));on(el,'#xadd',()=>expForm(t));on(el,'#cadd',()=>exForm(t));on(el,'#bud',()=>budgetForm(t));on(el,'#cats',catForm);
+on(el,'#rate',()=>finish(t));
+if(ro)return;
+$$('[data-x]',el).forEach(s=>{const x=t.tx.find(x=>x.id==s.dataset.x);swipe(s);on(s,'[data-e]',()=>expForm(t,x));on(s,'[data-r]',()=>{if(confirm(T('ลบรายการนี้?','Delete this item?'))){t.tx=t.tx.filter(y=>y!=x);save()}})});
+$$('[data-c]',el).forEach(s=>{const x=t.ex.find(x=>x.id==s.dataset.c);swipe(s);on(s,'[data-e]',()=>exForm(t,x));on(s,'[data-r]',()=>{if(cents(cash(t))<cents(x.amt))return alert(short());if(confirm(T('ลบรายการนี้?','Delete this item?'))){t.ex=t.ex.filter(y=>y!=x);save()}})})}
+function draw(){const el=$('#main'),t=D.trips.find(t=>t.id==open);t?detail(el,t):list(el)}
+const csv=()=>{const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};return['trip,start_date,end_date,status,type,category,name,payment,date,time,note,amount,currency,thb_paid',...D.trips.flatMap(t=>{const h=[q(t.name),t.start,t.end,t.done?'Completed':'Ongoing'],r=(type,cat,name,pay,at,note,amt,thb)=>[...h,type,q(cat),q(name),q(pay),at.slice(0,10),at.slice(11),q(note),amt,t.cur,thb||''].join(',');
+return[...t.ex.map(x=>r('exchange','','','',x.at,x.note,x.amt,x.thb)),...t.tx.map(x=>r('expense',catName(cOf(x.cat)),x.name,payName(x.pay),x.date,x.note,x.amt))]})].join('\r\n')};
+TABS.push({name:()=>'Trips',icon:'trip',render:draw,csv,file:'finance-trips.csv',hide:['view','pct','cats']});
+})();
+$('#theme').onclick=()=>{S.theme=S.theme=='dark'?'light':'dark';render()};$('#cfg').onclick=settings;render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');</script></body></html>
